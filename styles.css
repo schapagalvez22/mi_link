@@ -1,0 +1,190 @@
+/* =========================================================
+   MyLinks · Hero de contacto "Samuel Chapa Galvez"
+   Design tokens (spec-sheet §2, corregidos según §6 y §8)
+   ========================================================= */
+:root {
+  color-scheme: light;
+
+  /* Color */
+  --bg-page: #FFFFFF;
+  --bg-section: #F7F7F7;
+  --text-title: #000000;
+  --text-subtitle: #5D5FEF;     /* 4.51:1 sobre #F7F7F7 — pasa AA (justo) */
+  /* Botones: #9790F9 / #928BF5 daban 2.7:1 con blanco (falla AA).
+     Token único oscurecido en la misma familia lila → 4.72:1. */
+  --btn-bg: #6A60E8;
+  --btn-bg-hover: #5A4FDB;
+  --btn-bg-active: #4C42C9;
+  --btn-text: #FFFFFF;
+  --btn-border: #8A8A8A;
+  --focus-ring: #000000;
+
+  /* Tipografía */
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-title: 2.5rem;           /* 40px móvil */
+  --fs-sub: 1.375rem;           /* 22px */
+  --fs-btn: 1.375rem;           /* 22px */
+
+  /* Medidas */
+  --gutter: 20px;               /* margen seguro móvil */
+  --btn-w: 395px;
+  --btn-h: 75px;
+  --btn-gap: 24px;
+  --media-ratio: 487 / 464;     /* ~1.05:1 */
+  --shadow-btn: 0 4px 6px rgba(0, 0, 0, .18);
+  --shadow-btn-hover: 0 8px 14px rgba(0, 0, 0, .2);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-title);
+  font: 400 1rem/1.5 var(--font);
+  overflow-x: clip;
+}
+
+main { padding-block: 50px 14px; }
+
+/* ---------- Franja del hero ---------- */
+.hero {
+  background: var(--bg-section);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 30px var(--gutter) 6px;
+}
+
+/* ---------- Imagen ---------- */
+.hero__media {
+  margin: 0;
+  width: 100%;
+  max-width: 487px;
+  aspect-ratio: var(--media-ratio);
+  border-radius: 0;
+  overflow: hidden;
+}
+.hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Texto ---------- */
+.hero__body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+h1 span { display: block; }   /* "Samuel Chapa" / "Galvez" */
+
+.hero__sub {
+  margin: 20px 0 0;
+  max-width: 290px;            /* 3 líneas en móvil */
+  color: var(--text-subtitle);
+  font-size: var(--fs-sub);
+  line-height: 1.32;
+}
+
+/* ---------- Botones ---------- */
+.links {
+  width: 100%;
+  margin-top: 40px;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;          /* mismo eje x para los 3 (§6.1) */
+  gap: var(--btn-gap);
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, var(--btn-w));
+  min-height: var(--btn-h);
+  padding: 0 24px;
+  border: 1px solid var(--btn-border);
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font: 700 var(--fs-btn)/1.2 var(--font);
+  text-decoration: none;
+  box-shadow: var(--shadow-btn);
+  transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover {
+  background: var(--btn-bg-hover);
+  box-shadow: var(--shadow-btn-hover);
+  transform: translateY(-2px);
+}
+.btn:active {
+  background: var(--btn-bg-active);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .2);
+  transform: translateY(1px);
+}
+.btn:focus { outline: none; }
+.btn:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Tablet (600–899): 1 columna centrada, más aire ---------- */
+@media (min-width: 600px) {
+  :root { --fs-title: 3.25rem; }
+  .hero { padding: 48px 32px 16px; gap: 36px; }
+  .hero__sub { max-width: 440px; }
+}
+
+/* ---------- Desktop (≥900): 2 columnas, texto izq · imagen der ---------- */
+@media (min-width: 900px) {
+  :root { --fs-title: 4rem; }  /* 64px */
+  main { padding-block: 72px; }
+  .hero {
+    flex-direction: row-reverse;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(48px, 10vw, 200px);
+    padding: 52px 40px 30px;
+  }
+  .hero__media { flex: 0 1 487px; }
+  .hero__body { flex: 0 1 450px; }
+  h1 { line-height: 1.12; }
+  .hero__sub { max-width: 430px; margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn:hover, .btn:active { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .btn { border-color: ButtonText; }
+  .btn:focus-visible { outline-color: Highlight; }
+}

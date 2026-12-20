@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samuel Chapa Galvez · MyLinks</title>
+  <meta name="claude:search" content="Tarjeta de contacto personal tipo hub de enlaces (link in bio). Muestra una foto de perfil, el nombre en grande, un subtítulo y tres botones pill lilas para escribir por correo, abrir LinkedIn o chatear por WhatsApp. Diseño limpio sobre franja gris, en una columna en móvil y dos columnas en escritorio.">
+  <meta name="description" content="Samuel Chapa Galvez — ingeniero de sistemas y proyectos en Perú. Contacto por correo, LinkedIn y WhatsApp.">
+  <meta name="author" content="Samuel Chapa Galvez">
+  <meta name="theme-color" content="#F7F7F7">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Samuel Chapa Galvez · MyLinks">
+  <meta property="og:description" content="Ingeniero de sistemas y proyectos en Perú. Contacto por correo, LinkedIn y WhatsApp.">
+  <meta property="og:image" content="img/perfil.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%235D5FEF'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23fff' text-anchor='middle'%3ESC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="nombre">
+      <figure class="hero__media">
+        <img src="img/perfil.jpg" width="487" height="464"
+             alt="Samuel Chapa Galvez mirando hacia arriba con la mano en el mentón, camiseta amarilla y un celular en la mano, rodeado de tarjetas de reservas de viaje sobre fondo verde.">
+      </figure>
+
+      <div class="hero__body">
+        <h1 id="nombre"><span>Samuel Chapa</span> <span>Galvez</span></h1>
+
+        <!-- PENDIENTE (9.1): copy definitivo del subtítulo. -->
+        <p class="hero__sub" data-pendiente="subtitulo">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+        <nav class="links" aria-label="Contacto">
+          <!-- PENDIENTE (9.4): reemplazar por el correo real. -->
+          <a class="btn" href="mailto:correo@example.com" data-pendiente="correo">Correo</a>
+          <!-- PENDIENTE (9.4): añadir el usuario real: https://www.linkedin.com/in/USUARIO -->
+          <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-pendiente="linkedin">LinkedIn<span class="sr"> (se abre en una pestaña nueva)</span></a>
+          <!-- PENDIENTE (9.4): añadir el número real en formato internacional: https://wa.me/51XXXXXXXXX -->
+          <a class="btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" data-pendiente="whatsapp">WhatsApp<span class="sr"> (se abre en una pestaña nueva)</span></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <script src="java.js" defer></script>
+</body>
+</html>
