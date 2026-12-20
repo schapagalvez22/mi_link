@@ -13,10 +13,9 @@
   /* Botones: #9790F9 / #928BF5 daban 2.7:1 con blanco (falla AA).
      Token único oscurecido en la misma familia lila → 4.72:1. */
   --btn-bg: #6A60E8;
-  --btn-bg-hover: #5A4FDB;
-  --btn-bg-active: #4C42C9;
+  --btn-bg-active: #4C42C9;     /* 7.17:1 */
   --btn-text: #FFFFFF;
-  --btn-border: #8A8A8A;
+  --btn-glow: rgba(106, 96, 232, .9);   /* = --btn-bg, para la sombra difusa */
   --focus-ring: #000000;
 
   /* Tipografía */
@@ -31,8 +30,8 @@
   --btn-h: 75px;
   --btn-gap: 24px;
   --media-ratio: 487 / 464;     /* ~1.05:1 */
-  --shadow-btn: 0 4px 6px rgba(0, 0, 0, .18);
-  --shadow-btn-hover: 0 8px 14px rgba(0, 0, 0, .2);
+  --btn-radius: 7px;            /* estilo Uiverse; 999px = pill del mockup */
+  --shadow-btn: 0 14px 56px -11px var(--btn-glow);
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -41,22 +40,23 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--bg-page);
+  background: var(--bg-section);   /* sin franjas blancas arriba/abajo */
   color: var(--text-title);
   font: 400 1rem/1.5 var(--font);
   overflow-x: clip;
 }
 
-main { padding-block: 50px 14px; }
-
-/* ---------- Franja del hero ---------- */
+/* ---------- Hero a pantalla completa ---------- */
 .hero {
   background: var(--bg-section);
+  min-height: 100vh;
+  min-height: 100svh;              /* alto real visible en móviles */
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 28px;
-  padding: 30px var(--gutter) 6px;
+  padding: var(--gutter) var(--gutter) 8px;
 }
 
 /* ---------- Imagen ---------- */
@@ -112,6 +112,11 @@ h1 span { display: block; }   /* "Samuel Chapa" / "Galvez" */
   gap: var(--btn-gap);
 }
 
+/* From Uiverse.io by TCdesign-dev - https://uiverse.io/TCdesign-dev/silent-sheep-31
+   MIT License, Copyright (c) TCdesign-dev (Custyyyy)
+   Adaptado a MyLinks: colores de la paleta (--btn-bg), tamaño del spec
+   (395×75, 22px) y sin <span> extra: la etiqueta es texto del <a> y el
+   texto que aparece al pasar el cursor sale de data-hint vía ::after. */
 .btn {
   display: flex;
   align-items: center;
@@ -119,26 +124,52 @@ h1 span { display: block; }   /* "Samuel Chapa" / "Galvez" */
   width: min(100%, var(--btn-w));
   min-height: var(--btn-h);
   padding: 0 24px;
-  border: 1px solid var(--btn-border);
-  border-radius: 999px;
+  border: 1px solid transparent;   /* = border: none; visible en alto contraste */
+  border-radius: var(--btn-radius);
   background: var(--btn-bg);
   color: var(--btn-text);
   font: 700 var(--fs-btn)/1.2 var(--font);
+  text-align: center;
   text-decoration: none;
+  white-space: nowrap;
   box-shadow: var(--shadow-btn);
-  transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  cursor: pointer;
+  transition: all .4s;
   -webkit-tap-highlight-color: transparent;
 }
-.btn:hover {
-  background: var(--btn-bg-hover);
-  box-shadow: var(--shadow-btn-hover);
-  transform: translateY(-2px);
+
+/* Texto que entra desde la derecha (equivale a span:after "for free") */
+.btn::after {
+  content: attr(data-hint);
+  content: attr(data-hint) / "";   /* decorativo: fuera del nombre accesible */
+  display: inline-block;
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity .7s, transform .7s, max-width .4s, margin-left .4s;
 }
-.btn:active {
-  background: var(--btn-bg-active);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, .2);
-  transform: translateY(1px);
+.btn:hover::after,
+.btn:focus-visible::after {
+  max-width: 8em;
+  margin-left: .45em;
+  opacity: 1;
+  transform: none;
 }
+
+/* Ícono alusivo a la izquierda de la etiqueta */
+.btn__icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: .55em;
+  transition: transform .4s;
+}
+.btn:hover .btn__icon,
+.btn:focus-visible .btn__icon { transform: scale(1.12) rotate(-6deg); }
+
+.btn:active { background: var(--btn-bg-active); }
 .btn:focus { outline: none; }
 .btn:focus-visible {
   outline: 3px solid var(--focus-ring);
@@ -158,20 +189,19 @@ h1 span { display: block; }   /* "Samuel Chapa" / "Galvez" */
 /* ---------- Tablet (600–899): 1 columna centrada, más aire ---------- */
 @media (min-width: 600px) {
   :root { --fs-title: 3.25rem; }
-  .hero { padding: 48px 32px 16px; gap: 36px; }
+  .hero { padding: 40px 32px 16px; gap: 36px; }
   .hero__sub { max-width: 440px; }
 }
 
 /* ---------- Desktop (≥900): 2 columnas, texto izq · imagen der ---------- */
 @media (min-width: 900px) {
   :root { --fs-title: 4rem; }  /* 64px */
-  main { padding-block: 72px; }
   .hero {
     flex-direction: row-reverse;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;           /* contenido centrado en la pantalla */
     gap: clamp(48px, 10vw, 200px);
-    padding: 52px 40px 30px;
+    padding: 32px 40px;
   }
   .hero__media { flex: 0 1 487px; }
   .hero__body { flex: 0 1 450px; }
@@ -180,8 +210,8 @@ h1 span { display: block; }   /* "Samuel Chapa" / "Galvez" */
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn { transition: none; }
-  .btn:hover, .btn:active { transform: none; }
+  .btn, .btn::after, .btn__icon { transition: none; }
+  .btn:hover .btn__icon, .btn:focus-visible .btn__icon { transform: none; }
 }
 
 @media (forced-colors: active) {
